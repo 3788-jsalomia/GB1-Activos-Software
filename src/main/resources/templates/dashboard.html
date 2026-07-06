@@ -1,0 +1,18 @@
+<!doctype html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel | PayPhone Lab</title>
+<link rel="stylesheet" th:href="@{/css/app.css}"></head><body>
+<header><a class="logo" href="/">P<span>·</span>LAB</a><nav><span th:text="${username}"></span>
+<form method="post" th:action="@{/logout}"><button class="link-button">Cerrar sesión</button></form></nav></header>
+<div class="lab-banner" th:if="${labMode}">MODO VULNERABLE ACTIVO · SOLO LABORATORIO AISLADO</div>
+<main class="container"><section class="hero"><div><p class="eyebrow">CENTRO DE OPERACIONES</p><h1>Movimientos simulados</h1>
+<p class="muted">Administra pagos ficticios y revisa sus trazas de auditoría.</p></div><div class="status"><i></i> Servicio operativo</div></section>
+<div class="success" th:if="${param.created}">El pago simulado fue registrado.</div>
+<div class="alert" th:if="${param.notFound}">La transacción no existe o no está autorizada.</div>
+<section class="grid"><article class="card"><h2>Nuevo pago</h2><form method="post" th:action="@{/payments}">
+<label>Comercio<input name="merchant" minlength="3" maxlength="120" required placeholder="Comercio ficticio"></label>
+<label>Monto (USD)<input name="amount" type="number" min="0.01" max="5000" step="0.01" required></label>
+<button>Procesar simulación</button></form></article>
+<article class="card wide"><div class="card-head"><h2>Transacciones recientes</h2><form class="search" method="get" th:action="@{/search}"><input name="merchant" placeholder="Buscar comercio"><button>Buscar</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Comercio</th><th>Monto</th><th>Estado</th><th></th></tr></thead><tbody>
+<tr th:each="tx:${transactions}"><td th:text="${tx.id}"></td><td th:text="${tx.merchant}"></td><td th:text="'USD '+${tx.amount}"></td><td><span class="pill" th:text="${tx.status}"></span></td><td><a th:href="@{/transactions/{id}(id=${tx.id})}">Detalle</a></td></tr>
+</tbody></table></div></article></section><p class="disclaimer">Laboratorio educativo independiente. No corresponde al servicio real ni procesa dinero.</p></main></body></html>

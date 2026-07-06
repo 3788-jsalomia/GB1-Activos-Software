@@ -1,0 +1,4 @@
+<!doctype html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Detalle | P·LAB</title><link rel="stylesheet" th:href="@{/css/app.css}"></head><body>
+<header><a class="logo" href="/">P<span>·</span>LAB</a></header><div class="lab-banner" th:if="${labMode}">MODO VULNERABLE ACTIVO</div>
+<main class="container narrow"><a href="/">← Volver</a><article class="card receipt"><p class="eyebrow">COMPROBANTE FICTICIO</p><h1 th:text="'Transacción #'+${transaction.id}"></h1>
+<dl><dt>Propietario</dt><dd th:text="${transaction.owner}"></dd><dt>Comercio</dt><dd th:text="${transaction.merchant}"></dd><dt>Monto</dt><dd th:text="'USD '+${transaction.amount}"></dd><dt>Estado</dt><dd th:text="${transaction.status}"></dd><dt>Fecha</dt><dd th:text="${transaction.createdAt}"></dd></dl></article></main></body></html>

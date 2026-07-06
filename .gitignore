@@ -1,0 +1,12 @@
+target/
+data/
+*.log
+.idea/
+.vscode/
+*.iml
+certs/
+backups/
+evidencias/
+tmp/
+*.p12
+*.jks

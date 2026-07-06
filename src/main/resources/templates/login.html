@@ -1,0 +1,12 @@
+<!doctype html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceso | PayPhone Lab</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="login-page"><main class="login-card">
+<div class="logo">P<span>·</span>LAB</div><p class="eyebrow">SIMULACIÓN ACADÉMICA</p>
+<h1>Pagos para aprender seguridad.</h1><p class="muted">Entorno ficticio. No ingrese datos ni credenciales reales.</p>
+<div class="alert" th:if="${param.error}">Usuario o contraseña incorrectos.</div>
+<div class="success" th:if="${param.logout}">Sesión cerrada correctamente.</div>
+<form method="post" th:action="@{/login}"><label>Usuario<input name="username" autocomplete="username" required></label>
+<label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+<button type="submit">Ingresar al laboratorio</button></form>
+<small>Uso exclusivo dentro de una red aislada y autorizada.</small></main></body></html>
