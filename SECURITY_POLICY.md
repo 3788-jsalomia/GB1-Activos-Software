@@ -1,4 +1,4 @@
-# SECURITY_POLICY.md - Política de seguridad FinTech-Nova / PayPhone Lab
+# SECURITY_POLICY.md - Política de seguridad PayPhone Lab
 
 ## 1. Alcance
 
