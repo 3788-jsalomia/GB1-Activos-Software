@@ -1,0 +1,8 @@
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.jar binary
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

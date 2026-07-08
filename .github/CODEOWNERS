@@ -1,0 +1,11 @@
+# Revisión obligatoria de cambios sensibles.
+# Ajustar el usuario/equipo cuando el repositorio tenga colaboradores reales.
+
+* @3788-jsalomia
+
+/src/main/java/edu/lab/payphone/config/ @3788-jsalomia
+/src/main/java/edu/lab/payphone/service/ @3788-jsalomia
+/src/main/resources/ @3788-jsalomia
+/.github/workflows/ @3788-jsalomia
+/scripts/ @3788-jsalomia
+/SECURITY_POLICY.md @3788-jsalomia

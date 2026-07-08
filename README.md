@@ -46,6 +46,8 @@ La búsqueda usa consultas parametrizadas en ambos modos para no convertir el se
 - [Matriz de riesgos](docs/MATRIZ-RIESGOS.md)
 - [Plan de pruebas](docs/PLAN-PRUEBAS.md)
 - [Respuesta a incidentes](docs/RESPUESTA-INCIDENTES.md)
+- [Fase 3 - Implementación de controles](docs/FASE3_IMPLEMENTACION_CONTROLES.md)
+- [Evidencia SCA de dependencias](docs/SCA_EVIDENCIA_DEPENDENCIAS.md)
 
 ## CI/CD
 
