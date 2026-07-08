@@ -1,0 +1,83 @@
+name: CD
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package-delivery:
+    name: Package delivery artifact
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+
+      - name: Test and package
+        run: mvn -B -ntp clean package
+
+      - name: Create deployment bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/payphone-lab-deploy
+          cp target/payphone-lab.jar dist/payphone-lab-deploy/
+          cp README.md dist/payphone-lab-deploy/
+          cp -r docs dist/payphone-lab-deploy/docs
+          cp -r scripts dist/payphone-lab-deploy/scripts
+          cat > dist/payphone-lab-deploy/INSTRUCCIONES-DESPLIEGUE.txt <<'EOF'
+          PayPhone Lab - paquete de despliegue
+
+          Contenido:
+          - payphone-lab.jar: aplicacion Spring Boot compilada.
+          - scripts/: scripts BAT para iniciar en modo seguro, laboratorio y TLS.
+          - docs/: documentacion SGSI, despliegue y pruebas.
+
+          Despliegue basico en Windows Server 2008:
+          1. Copiar esta carpeta a C:\PayPhoneLab.
+          2. Verificar Java 8 instalado.
+          3. Ejecutar scripts\start-secure.bat para modo seguro.
+          4. Ejecutar scripts\start-lab.bat solo en una VM aislada y autorizada.
+          5. Si se requiere HTTPS, generar el certificado de laboratorio y usar scripts\start-secure-tls.bat.
+
+          No usar datos reales ni exponer la VM a Internet.
+          EOF
+          cd dist
+          zip -r payphone-lab-deploy.zip payphone-lab-deploy
+
+      - name: Upload deployment package
+        uses: actions/upload-artifact@v4
+        with:
+          name: payphone-lab-deploy
+          path: dist/payphone-lab-deploy.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release for version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/payphone-lab-deploy.zip \
+            --title "PayPhone Lab ${GITHUB_REF_NAME}" \
+            --notes "Paquete de despliegue generado automaticamente por GitHub Actions."

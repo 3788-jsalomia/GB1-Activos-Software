@@ -8,5 +8,6 @@ certs/
 backups/
 evidencias/
 tmp/
+workdocs/
 *.p12
 *.jks

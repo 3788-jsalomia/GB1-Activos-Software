@@ -1,7 +1,6 @@
-# P·LAB — simulación académica de pagos
+# P-LAB - simulación académica de pagos
 
-Aplicación independiente para un laboratorio autorizado de seguridad. No es un producto oficial,
-no se conecta con PayPhone y no procesa dinero ni datos personales reales.
+Aplicación independiente para un laboratorio autorizado de seguridad. No es un producto oficial, no se conecta con PayPhone y no procesa dinero ni datos personales reales.
 
 ## Inicio rápido
 
@@ -21,8 +20,7 @@ Son credenciales de arranque: deben cambiarse antes de una demostración compart
 
 ## Modos
 
-El modo seguro es el predeterminado. Activa CSRF, autorización por propietario, CSP, cookies
-protegidas y mensajes de error restringidos.
+El modo seguro es el predeterminado. Activa CSRF, autorización por propietario, CSP, cookies protegidas y mensajes de error restringidos.
 
 El modo vulnerable debe usarse **únicamente en una VM aislada**:
 
@@ -38,8 +36,7 @@ En ese modo se habilitan deliberadamente:
 - IDOR en el detalle de transacciones (la URL no comprueba el propietario);
 - ausencia de Content Security Policy.
 
-La búsqueda usa consultas parametrizadas en ambos modos para no convertir el servidor en una
-plataforma de ataque fuera del alcance definido.
+La búsqueda usa consultas parametrizadas en ambos modos para no convertir el servidor en una plataforma de ataque fuera del alcance definido.
 
 ## Documentación
 
@@ -50,8 +47,22 @@ plataforma de ataque fuera del alcance definido.
 - [Plan de pruebas](docs/PLAN-PRUEBAS.md)
 - [Respuesta a incidentes](docs/RESPUESTA-INCIDENTES.md)
 
+## CI/CD
+
+El repositorio incluye GitHub Actions:
+
+- **CI** ([ci.yml](.github/workflows/ci.yml)): se ejecuta en `push`, `pull_request` y manualmente. Valida Maven, ejecuta pruebas y genera `target/payphone-lab.jar`.
+- **CD** ([cd.yml](.github/workflows/cd.yml)): se ejecuta en `push` a `main`, tags `v*` y manualmente. Compila el proyecto y crea `payphone-lab-deploy.zip` con el JAR, scripts y documentación.
+
+Para publicar una versión como Release:
+
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+El despliegue real en Windows Server 2008 se realiza copiando el `.zip` generado por CD a la VM del laboratorio y siguiendo `docs/DESPLIEGUE-WINDOWS-2008.md`.
+
 ## Límites del laboratorio
 
-La VM no debe usar modo puente ni publicar puertos a Internet. Use datos sintéticos, snapshots,
-una red host-only y autorización escrita. El sistema operativo objetivo está fuera de soporte;
-esa condición forma parte del riesgo que se documenta, no de una recomendación productiva.
+La VM no debe usar modo puente ni publicar puertos a Internet. Use datos sintéticos, snapshots, una red host-only y autorización escrita. El sistema operativo objetivo está fuera de soporte; esa condición forma parte del riesgo que se documenta, no de una recomendación productiva.
